@@ -5,15 +5,17 @@
 <p align="center"><b>Windows 10 и 11 · x64</b>　 ❄　 C# и .NET Framework 4.8　 ❄　 Версия 6.2.1</p>
 
 <p align="center">
-  <a href="https://github.com/pb13bezrukov/Wiland-Snow/archive/a3d8d0f925902e204504511f4f3a348b65c680de.zip"><img src="./assets/download.svg" width="350" alt="Скачать исходники Wiland Snow 6.2.1 в ZIP"></a>
+  <a href="https://github.com/pb13bezrukov/Wiland-Snow/releases/download/v6.2.1/Wiland.exe"><img src="./assets/download.svg" width="350" alt="Скачать Wiland.exe для Windows x64"></a>
 </p>
 
-<p align="center"><a href="https://github.com/pb13bezrukov/Wiland-Snow/releases/tag/v6.2.1-source">Релиз 6.2.1</a>　·　<a href="./CHANGELOG.md">История изменений</a>　·　<a href="https://github.com/pb13bezrukov/Wiland-Snow/issues/new">Сообщить об ошибке</a></p>
+<p align="center"><a href="https://github.com/pb13bezrukov/Wiland-Snow/releases/tag/v6.2.1">Релиз 6.2.1</a>　·　<a href="https://github.com/pb13bezrukov/Wiland-Snow/archive/a3d8d0f925902e204504511f4f3a348b65c680de.zip">Исходники ZIP</a>　·　<a href="./CHANGELOG.md">История изменений</a>　·　<a href="https://github.com/pb13bezrukov/Wiland-Snow/issues/new">Сообщить об ошибке</a></p>
 
-> [!WARNING]
-> **Сборка Windows 6.2.1 отозвана.** Microsoft Defender обнаружил в ZIP угрозу `Trojan:Script/Ulthar.A!ml`. Причина пока не подтверждена. Не запускайте ранее скачанную сборку и не восстанавливайте её из карантина. [Как проверить журнал защиты Windows](https://support.microsoft.com/en-us/windows/security/windows-security/protection-history-in-the-windows-security-app)
+**[Скачать Wiland.exe](<https://github.com/pb13bezrukov/Wiland-Snow/releases/download/v6.2.1/Wiland.exe>)** · 57 КБ · [Проверить SHA-256](<https://github.com/pb13bezrukov/Wiland-Snow/releases/download/v6.2.1/SHA256SUMS.txt>)
 
-В архиве по кнопке выше только исходники и ресурсы проекта. Готовой программы и установщика в нём нет.
+Сохраните файл в отдельную папку, где можно записывать настройки. После запуска откройте меню по значку снежинки в трее. Установка не требуется.
+
+> [!IMPORTANT]
+> EXE не подписан. При проверке новой сборки Microsoft Defender угроз не обнаружил. Старый архив `Wiland-Snow-Windows-x64.zip` отозван после обнаружения `Trojan:Script/Ulthar.A!ml`. Причина срабатывания не установлена. Не восстанавливайте старую сборку из карантина. Если защита заблокирует новый файл, не запускайте его.
 
 ## Снег, который реагирует на окна
 
