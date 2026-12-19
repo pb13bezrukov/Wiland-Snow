@@ -1,4 +1,4 @@
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 using System;
 using System.Windows.Forms;
 
@@ -20,6 +20,6 @@ static class Startup {
     else if(Enabled)key.DeleteValue(Entry,false);
    }
    if(Enabled!=value)throw new InvalidOperationException();
-  }catch{MessageBox.Show("Windows не удалось изменить автозапуск для этой учётной записи.","Wiland Snow",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
+  }catch{MessageBox.Show("Windows couldn't update startup for this account.","Wiland Snow",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
  }
 }

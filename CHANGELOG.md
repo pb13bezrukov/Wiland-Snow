@@ -1,44 +1,28 @@
-# Wiland Snow · 6.2.2
+# Release notes
 
-Исправлено накопление снега на развёрнутых окнах, у верхнего края экрана и на окнах со стандартной рамкой без заголовка. При лёгком медленном снегопаде тонкий слой теперь виден уже в первые секунды.
+## 6.3.0 · English interface
 
-Перед обновлением закройте старую версию через меню снежинки → «Выйти из Wiland». Сохраните новый Wiland.exe в той же папке для сохранения настроек.
+- Translated the app, tray shortcuts, accessibility labels, and error messages into English.
+- Kept the original settings format so existing preferences carry over.
+- Updated the GitHub preview to 25 frames per second.
 
-Проверены семь состояний окна, пауза, осыпание снега, восстановление настроек и снегоуборщик. При проверке EXE Microsoft Defender угроз не обнаружил. Цифровой подписи нет.
+## 6.2.2 · Window edges
+
+Snow now settles on maximized windows, near the top edge of the display, and on standard windows with empty titles. A light dusting appears within seconds even at the slowest setting.
+
+Quit the previous version from the tray before replacing Wiland.exe. Keep it in the same folder to preserve your settings.
+
+Tests covered seven window states, pause and resume, falling snow, settings recovery, and the snowplow. Microsoft Defender reported no threats in the tested executable. The file is unsigned.
 
 SHA-256 · `784e34ea512a99ad45615974fc5ff5250a53b08b4db25f45cad511f54f206b5c`
 
----
+## 6.2.1 · Portable settings
 
-# Wiland Snow · 6.2.1
+- A temporary pause no longer persists after an interrupted session.
+- New installs save preferences beside the executable. Older installs keep their existing settings folder.
+- Builds no longer depend on a developer's local folder structure.
+- Test failures return a nonzero exit code.
 
-**Wiland Snow для Windows 10 и 11 x64** · .NET Framework 4.8
+Source code for review. The original `Wiland-Snow-Windows-x64.zip` was withdrawn after Microsoft Defender reported `Trojan:Script/Ulthar.A!ml`. The cause has not been confirmed. Do not run that archive or restore it from quarantine.
 
-Файл `Wiland.exe` собран заново из [опубликованного кода](https://github.com/pb13bezrukov/Wiland-Snow/tree/a3d8d0f925902e204504511f4f3a348b65c680de/app). Встроенные проверки пройдены. При проверке этого EXE на компьютере сборки Microsoft Defender угроз не обнаружил. Цифровой подписи нет.
-
-Старый архив `Wiland-Snow-Windows-x64.zip` отозван после обнаружения `Trojan:Script/Ulthar.A!ml`. Причина срабатывания не установлена. Не восстанавливайте старую сборку из карантина. Если защита заблокирует новый файл, не запускайте его.
-
-SHA-256 файла Wiland.exe
-
-```text
-557a4dca7602097ce096b4ec22af3b11243bf07ba424ff7de243300c455cf39e
-```
-
-## Что изменилось
-
-- Исправлено сохранение временной паузы после прерывания работы программы.
-- Настройки новой установки хранятся рядом с приложением. Для старых установок сохранена поддержка прежнего пути.
-- Убрана зависимость сборки от папок разработчика.
-- Встроенные проверки возвращают код ошибки при сбое.
-
-## Проверка архива исходников
-
-[ZIP исходников](<https://github.com/pb13bezrukov/Wiland-Snow/archive/a3d8d0f925902e204504511f4f3a348b65c680de.zip>) · [Состав архива](https://github.com/pb13bezrukov/Wiland-Snow/tree/a3d8d0f925902e204504511f4f3a348b65c680de)
-
-Контрольная сумма SHA-256 скачанного архива
-
-```text
-5010a03aac9c67859d894c3fb1a1fa0e08f5ddaef5929c7cbcfc1e190848125e
-```
-
-Контрольная сумма относится только к указанному ZIP, не к другим архивам GitHub.
+[Source archive](https://github.com/pb13bezrukov/Wiland-Snow/archive/a3d8d0f925902e204504511f4f3a348b65c680de.zip) · SHA-256 `5010a03aac9c67859d894c3fb1a1fa0e08f5ddaef5929c7cbcfc1e190848125e`

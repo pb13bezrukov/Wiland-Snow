@@ -9,7 +9,7 @@ using Microsoft.Win32;
 using System.Reflection;
 [assembly:AssemblyTitle("Wiland Snow")]
 [assembly:AssemblyProduct("Wiland Snow")]
-[assembly:AssemblyVersion("6.2.2.0")]
+[assembly:AssemblyVersion("6.3.0.0")]
 class Options {
  public bool enabled=true,onWindows=true,bottomSnow=false,plow=true,figure=true,brush=true,eco=false,fullscreen=false;
  public int snow=2;
@@ -51,12 +51,12 @@ class Client:ApplicationContext {
   blue=new Icon(assembly.GetManifestResourceStream("on.ico"));
   grey=new Icon(assembly.GetManifestResourceStream("off.ico"));
   tray.Icon=blue;
-  quick.Items.Add("Открыть настройки",null,(s,e)=>Open());
-  toggle=new ToolStripMenuItem("Пауза",null,(s,e)=>Toggle());quick.Items.Add(toggle);
-  var delay=quick.Items.Add("Пауза на 15 минут",null,(s,e)=>{Snooze();});
-  var clear=quick.Items.Add("Убрать сугробы",null,(s,e)=>Clear());
+  quick.Items.Add("Open settings",null,(s,e)=>Open());
+  toggle=new ToolStripMenuItem("Pause",null,(s,e)=>Toggle());quick.Items.Add(toggle);
+  var delay=quick.Items.Add("Pause for 15 minutes",null,(s,e)=>{Snooze();});
+  var clear=quick.Items.Add("Clear snow",null,(s,e)=>Clear());
   quick.Items.Add(new ToolStripSeparator());
-  quick.Items.Add("Выйти из Wiland Snow",null,(s,e)=>ExitThread());
+  quick.Items.Add("Quit Wiland Snow",null,(s,e)=>ExitThread());
   quick.Opening+=(s,e)=>{delay.Enabled=o.enabled;clear.Enabled=layer!=null&&(o.onWindows||o.bottomSnow);};
   tray.ContextMenuStrip=quick;
   tray.MouseClick+=(s,e)=>{if(e.Button==MouseButtons.Left)Open();};
@@ -105,15 +105,15 @@ class Client:ApplicationContext {
    File.WriteAllText(file+".new",data);
    if(File.Exists(file))File.Replace(file+".new",file,null);else File.Move(file+".new",file);
    Failed=false;
-  }catch{Failed=true;tray.Text="Wiland Snow • Не удалось сохранить настройки";}
+  }catch{Failed=true;tray.Text="Wiland Snow • Couldn't save settings";}
  }
  void Drop(){if(layer!=null){var w=layer;layer=null;w.Dispose();}}
  void RefreshLayer(){
   if(!o.enabled||locked||suspended)Drop();
   else if(layer==null)layer=new Snow(o,dpi);
-  toggle.Text=o.enabled?"Приостановить снег":"Включить снег";
+  toggle.Text=o.enabled?"Pause snowfall":"Resume snowfall";
   tray.Icon=o.enabled?blue:grey;
-  tray.Text=o.enabled?"Wiland Snow • Настройки":"Wiland Snow • На паузе";
+  tray.Text=o.enabled?"Wiland Snow • Settings":"Wiland Snow • Paused";
  }
  public void Open(){
   if(panel==null){

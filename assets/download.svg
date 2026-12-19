@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="350" height="62" viewBox="0 0 350 62" role="img" aria-label="Скачать для Windows EXE">
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="62" viewBox="0 0 350 62" role="img" aria-label="Download for Windows EXE">
 <rect x=".5" y=".5" width="349" height="61" rx="15" fill="#94e0ff" stroke="#55b5df"/>
 <g fill="none" stroke="#10233a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M37 18v17m-7-7 7 7 7-7M25 36v5q0 2 3 2h18q3 0 3-2v-5"/></g>
-<text x="66" y="38" font-family="Segoe UI,DejaVu Sans,sans-serif" font-weight="700" font-size="16" fill="#0c182e">Скачать для Windows</text>
+<text x="66" y="38" font-family="Segoe UI,DejaVu Sans,sans-serif" font-weight="700" font-size="16" fill="#0c182e">Download for Windows</text>
 <rect x="280" y="15" width="52" height="32" rx="9" fill="#163959"/>
 <text x="306" y="36" text-anchor="middle" fill="#ebfaff" font-size="14" font-weight="700" font-family="Segoe UI,DejaVu Sans,sans-serif">EXE</text></svg>

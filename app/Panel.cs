@@ -48,7 +48,7 @@ class PanelWindow:Form {
     g.FillEllipse(on&&Enabled?Brushes.MidnightBlue:Brushes.White,x+(on?17:3)*scale,y+2.5f*scale,13*scale,13*scale);
     r.X=(int)(13*scale);r.Width-=(int)(64*scale);
    }
-   TextRenderer.DrawText(g,Text,Font,r,ink,TextFormatFlags.VerticalCenter|TextFormatFlags.NoPadding|(mode==2?TextFormatFlags.Left:TextFormatFlags.HorizontalCenter));
+   TextRenderer.DrawText(g,Text,Font,r,ink,TextFormatFlags.NoPrefix|TextFormatFlags.VerticalCenter|TextFormatFlags.NoPadding|(mode==2?TextFormatFlags.Left:TextFormatFlags.HorizontalCenter));
    if(Focused&&ShowFocusCues)ControlPaint.DrawFocusRectangle(g,Rectangle.Inflate(ClientRectangle,-4,-4),ink,fill);
   }
  }
@@ -90,31 +90,31 @@ class PanelWindow:Form {
   title=new Font("Segoe UI Semibold",23*z,FontStyle.Regular,GraphicsUnit.Pixel);
   small=new Font("Segoe UI Semibold",12*z,FontStyle.Regular,GraphicsUnit.Pixel);
   power=Add("",241,24,107,34,1,c.Toggle,()=>c.o.enabled);
-  var cross=Add("✕",356,24,42,34,0,Close);cross.AccessibleName="Скрыть меню";
-  Add("Снег и эффекты",20,130,186,37,1,()=>ChangePage(false),()=>!settings);
-  Add("Приложение",212,130,186,37,1,()=>ChangePage(true),()=>settings);
+  var cross=Add("✕",356,24,42,34,0,Close);cross.AccessibleName="Hide menu";
+  Add("Snow & effects",20,130,186,37,1,()=>ChangePage(false),()=>!settings);
+  Add("Preferences",212,130,186,37,1,()=>ChangePage(true),()=>settings);
   page=weather;
-  Group(201,new[]{"Лёгкий","Обычный","Метель"},()=>c.o.snow-1,i=>c.o.snow=i+1);
-  Group(267,new[]{"Медленно","Обычно","Быстро"},()=>Math.Sign(c.o.speed-1)+1,i=>c.o.speed=new[]{.55,1,1.7}[i]);
-  Group(333,new[]{"Мелкие","Средние","Крупные"},()=>Math.Sign(c.o.size-1)+1,i=>c.o.size=new[]{.7,1,1.5}[i]);
-  Switch("На окнах",20,408,186,()=>c.o.onWindows,v=>c.o.onWindows=v);
-  Switch("Внизу экрана",212,408,186,()=>c.o.bottomSnow,v=>c.o.bottomSnow=v);
-  dependent.Add(Switch("Снегоуборщик",20,454,186,()=>c.o.plow,v=>c.o.plow=v));
-  dependent.Add(Switch("Снеговик",212,454,186,()=>c.o.figure,v=>c.o.figure=v));
-  dependent.Add(Switch("Сметать курсором",20,500,224,()=>c.o.brush,v=>c.o.brush=v));
-  dependent.Add(Add("Убрать сугробы",250,500,148,40,0,c.Clear));
+  Group(201,new[]{"Light","Steady","Blizzard"},()=>c.o.snow-1,i=>c.o.snow=i+1);
+  Group(267,new[]{"Slow","Normal","Fast"},()=>Math.Sign(c.o.speed-1)+1,i=>c.o.speed=new[]{.55,1,1.7}[i]);
+  Group(333,new[]{"Small","Medium","Large"},()=>Math.Sign(c.o.size-1)+1,i=>c.o.size=new[]{.7,1,1.5}[i]);
+  Switch("On windows",20,408,186,()=>c.o.onWindows,v=>c.o.onWindows=v);
+  Switch("Screen bottom",212,408,186,()=>c.o.bottomSnow,v=>c.o.bottomSnow=v);
+  dependent.Add(Switch("Snowplow",20,454,186,()=>c.o.plow,v=>c.o.plow=v));
+  dependent.Add(Switch("Snowman",212,454,186,()=>c.o.figure,v=>c.o.figure=v));
+  dependent.Add(Switch("Sweep with cursor",20,500,224,()=>c.o.brush,v=>c.o.brush=v));
+  dependent.Add(Add("Clear snow",250,500,148,40,0,c.Clear));
   page=system;
-  Switch("Запускать при входе в Windows",20,207,378,()=>Startup.Enabled,Startup.Set);
-  Switch("Экономный режим",20,307,378,()=>c.o.eco,v=>c.o.eco=v);
-  Switch("Пауза в полноэкранном режиме",20,360,378,()=>c.o.fullscreen,v=>c.o.fullscreen=v);
-  Add("Вернуть исходные настройки снега",20,488,378,42,0,c.Reset);
+  Switch("Start with Windows",20,207,378,()=>Startup.Enabled,Startup.Set);
+  Switch("Power saver",20,307,378,()=>c.o.eco,v=>c.o.eco=v);
+  Switch("Pause in full screen",20,360,378,()=>c.o.fullscreen,v=>c.o.fullscreen=v);
+  Add("Reset snow settings",20,488,378,42,0,c.Reset);
   page=null;
-  Add("Скрыть меню",20,574,186,44,0,Close);
-  Add("Выйти из Wiland",212,574,186,44,4,c.ExitThread);
+  Add("Hide menu",20,574,186,44,0,Close);
+  Add("Quit Wiland",212,574,186,44,4,c.ExitThread);
   ChangePage(false);
  }
  public void Sync(){
-  power.Text=owner.o.enabled?"Пауза":"Включить";
+  power.Text=owner.o.enabled?"Pause":"Resume";
   power.AccessibleName=power.Text;
   foreach(var b in dependent)b.Enabled=owner.o.onWindows||owner.o.bottomSnow;
   Invalidate(true);
@@ -155,16 +155,16 @@ class PanelWindow:Form {
   g.TranslateTransform(218,108);g.ScaleTransform(.62f,.62f);Snow.DrawMan(g,3,.6f);
   g.Restore(state);
   TextRenderer.DrawText(g,"Wiland Snow",title,new Point(Px(17),Px(14)),white);
-  TextRenderer.DrawText(g,owner.o.enabled?"Снег включён":"На паузе",small,new Point(Px(20),Px(48)),ice);
+  TextRenderer.DrawText(g,owner.o.enabled?"Snow is falling":"Paused",small,new Point(Px(20),Px(48)),ice);
   if(!settings){
-   string[] names={"Густота","Скорость падения","Размер снежинок","Сугробы и эффекты"};
+   string[] names={"Snowfall","Fall speed","Flake size","Snow buildup & effects"};
    int[] y={178,244,310,384};
-   for(int i=0;i<4;i++)TextRenderer.DrawText(g,names[i],small,new Point(Px(20),Px(y[i])),dim);
+   for(int i=0;i<4;i++)TextRenderer.DrawText(g,names[i],small,new Point(Px(20),Px(y[i])),dim,TextFormatFlags.NoPrefix);
   }else{
-   TextRenderer.DrawText(g,"Автозапуск",small,new Point(Px(20),Px(183)),dim);
-   TextRenderer.DrawText(g,"При автозапуске меню остаётся скрытым.",normal,new Point(Px(20),Px(256)),dim);
-   TextRenderer.DrawText(g,"Производительность",small,new Point(Px(20),Px(284)),dim);
-   TextRenderer.DrawText(g,"Экономный режим снижает частоту кадров.\nПауза освобождает память для игр и видео.",normal,new Rectangle(Px(20),Px(416),Px(380),Px(60)),dim,TextFormatFlags.WordBreak);
+   TextRenderer.DrawText(g,"Startup",small,new Point(Px(20),Px(183)),dim);
+   TextRenderer.DrawText(g,"Wiland starts in the system tray.",normal,new Point(Px(20),Px(256)),dim);
+   TextRenderer.DrawText(g,"Performance",small,new Point(Px(20),Px(284)),dim);
+   TextRenderer.DrawText(g,"Power saver lowers the frame rate.\nPausing frees up memory for games and videos.",normal,new Rectangle(Px(20),Px(416),Px(380),Px(60)),dim,TextFormatFlags.WordBreak);
   }
   using(var divider=new Pen(card,z))g.DrawLine(divider,Px(20),Px(557),Px(398),Px(557));
  }
