@@ -2,15 +2,15 @@
   <img src="./assets/snow.gif" width="848" alt="Wiland Snow. Снег падает на календарь, осыпается при движении окна и собирается внизу экрана.">
 </p>
 
-<p align="center"><b>Windows 10 и 11 · x64</b>　 ❄　 C# и .NET Framework 4.8　 ❄　 Версия 6.2.1</p>
+<p align="center"><b>Windows 10 и 11 · x64</b>　 ❄　 C# и .NET Framework 4.8　 ❄　 Версия 6.2.2</p>
 
 <p align="center">
-  <a href="https://github.com/pb13bezrukov/Wiland-Snow/releases/download/v6.2.1/Wiland.exe"><img src="./assets/download.svg" width="350" alt="Скачать Wiland.exe для Windows x64"></a>
+  <a href="https://github.com/pb13bezrukov/Wiland-Snow/releases/download/v6.2.2/Wiland.exe"><img src="./assets/download.svg" width="350" alt="Скачать Wiland.exe для Windows x64"></a>
 </p>
 
-<p align="center"><a href="https://github.com/pb13bezrukov/Wiland-Snow/releases/tag/v6.2.1">Релиз 6.2.1</a>　·　<a href="https://github.com/pb13bezrukov/Wiland-Snow/archive/a3d8d0f925902e204504511f4f3a348b65c680de.zip">Исходники ZIP</a>　·　<a href="./CHANGELOG.md">История изменений</a>　·　<a href="https://github.com/pb13bezrukov/Wiland-Snow/issues/new">Сообщить об ошибке</a></p>
+<p align="center"><a href="https://github.com/pb13bezrukov/Wiland-Snow/releases/tag/v6.2.2">Релиз 6.2.2</a>　·　<a href="https://github.com/pb13bezrukov/Wiland-Snow/archive/refs/tags/v6.2.2.zip">Исходники ZIP</a>　·　<a href="./CHANGELOG.md">История изменений</a>　·　<a href="https://github.com/pb13bezrukov/Wiland-Snow/issues/new">Сообщить об ошибке</a></p>
 
-**[Скачать Wiland.exe](<https://github.com/pb13bezrukov/Wiland-Snow/releases/download/v6.2.1/Wiland.exe>)** · 57 КБ · [Проверить SHA-256](<https://github.com/pb13bezrukov/Wiland-Snow/releases/download/v6.2.1/SHA256SUMS.txt>)
+**[Скачать Wiland.exe](<https://github.com/pb13bezrukov/Wiland-Snow/releases/download/v6.2.2/Wiland.exe>)** · [Проверить SHA-256](<https://github.com/pb13bezrukov/Wiland-Snow/releases/download/v6.2.2/SHA256SUMS.txt>)
 
 Сохраните файл в отдельную папку, где можно записывать настройки. После запуска откройте меню по значку снежинки в трее. Установка не требуется.
 
@@ -27,6 +27,8 @@
 | Сугробы | На окнах и у нижнего края экрана включаются отдельно. Снег можно смахивать курсором. |
 | Зимние детали | Снеговик машет рукой, снегоуборщик расчищает сугробы. Оба эффекта отключаются. |
 | Производительность | Экономный режим снижает частоту кадров. Для игр и видео есть автоматическая пауза. |
+
+На развёрнутых окнах снег образует тонкую кромку вдоль верхнего края экрана. Чтобы убрать её, выключите «На окнах».
 
 ## Управление
 
