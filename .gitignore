@@ -1,0 +1,8 @@
+.build/
+release/
+SnowData/
+SnowTest/
+*.new
+*.log
+*.pdb
+*.exe
