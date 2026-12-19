@@ -8,7 +8,7 @@
   <a href="https://github.com/pb13bezrukov/Wiland-Snow/archive/a3d8d0f925902e204504511f4f3a348b65c680de.zip"><img src="./assets/download.svg" width="350" alt="Скачать исходники Wiland Snow 6.2.1 в ZIP"></a>
 </p>
 
-<p align="center"><a href="https://github.com/pb13bezrukov/Wiland-Snow/archive/a3d8d0f925902e204504511f4f3a348b65c680de.zip">Исходный код 6.2.1</a>　·　<a href="./CHANGELOG.md">История изменений</a>　·　<a href="https://github.com/pb13bezrukov/Wiland-Snow/issues/new">Сообщить об ошибке</a></p>
+<p align="center"><a href="https://github.com/pb13bezrukov/Wiland-Snow/releases/tag/v6.2.1-source">Релиз 6.2.1</a>　·　<a href="./CHANGELOG.md">История изменений</a>　·　<a href="https://github.com/pb13bezrukov/Wiland-Snow/issues/new">Сообщить об ошибке</a></p>
 
 > [!WARNING]
 > **Сборка Windows 6.2.1 отозвана.** Microsoft Defender обнаружил в ZIP угрозу `Trojan:Script/Ulthar.A!ml`. Причина пока не подтверждена. Не запускайте ранее скачанную сборку и не восстанавливайте её из карантина. [Как проверить журнал защиты Windows](https://support.microsoft.com/en-us/windows/security/windows-security/protection-history-in-the-windows-security-app)
