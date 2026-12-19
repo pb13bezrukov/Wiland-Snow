@@ -13,6 +13,37 @@ class Tests{
   if(opt.snow!=3||opt.speed!=.55||opt.size!=1.5)throw new Exception("range");
   if(Client.DataDirectory(dir,false)!=Path.Combine(dir,"SnowData"))throw new Exception("data path");
  }
+ class Probe:Form{
+  protected override bool ShowWithoutActivation{get{return true;}}
+ }
+ public static void Windows(Client c,string dir){
+  c.o.snow=1;c.o.speed=.55;c.o.size=.7;c.o.bottomSnow=false;c.o.plow=true;c.Changed();
+  string log=Path.Combine(dir,"windows.txt");
+  File.WriteAllText(log,"Light, small, slow; no seeded snow\n");
+  var test=new Probe{Text="Wiland Snow",TopMost=true,ShowInTaskbar=false,StartPosition=FormStartPosition.Manual,
+   Left=80,Top=185,Width=580,Height=185};
+  test.Show();c.layer.BringToFront();
+  var timer=new Timer{Interval=1650};int stage=0;
+  timer.Tick+=(sender,e)=>{
+   try{
+    int samples,painted;
+    c.layer.MeasureEdge(test.Handle,out samples,out painted);
+    string label=new[]{"normal","maximized","untitled","disabled","enabled","minimized","restored"}[stage];
+    File.AppendAllText(log,string.Format("{0} visible={1} painted={2}\n",label,samples,painted));
+    bool expect=stage!=3&&stage!=5;
+    if(expect?(samples<10||painted<samples*.5):(samples!=0))Failed=true;
+    switch(stage++){
+     case 0:test.WindowState=FormWindowState.Maximized;break;
+     case 1:test.WindowState=FormWindowState.Normal;test.Top=4;test.Text="";break;
+     case 2:c.o.onWindows=false;c.Changed();break;
+     case 3:c.o.onWindows=true;c.Changed();break;
+     case 4:test.WindowState=FormWindowState.Minimized;break;
+     case 5:test.WindowState=FormWindowState.Normal;test.Top=140;break;
+     default:File.AppendAllText(log,Failed?"FAIL":"PASS");timer.Dispose();test.Dispose();c.ExitThread();break;
+    }
+   }catch(Exception err){Failed=true;File.AppendAllText(log,err.ToString());timer.Dispose();test.Dispose();c.ExitThread();}
+  };timer.Start();
+ }
  public static void Bench(Client c,string dir){
   c.o.snow=1;c.o.size=.7;c.o.speed=.55;c.o.bottomSnow=true;c.o.eco=true;
   var times=new System.Collections.Generic.List<double>();
@@ -82,3 +113,16 @@ class Tests{
 }
 
 
+
+sealed partial class Snow{
+ internal void MeasureEdge(IntPtr id,out int samples,out int painted){
+  samples=painted=0;
+  foreach(var b in banks)if(b.id==id){
+   for(int i=1;i<b.visible.Length-1;i++){
+    if(!b.visible[i])continue;
+    samples++;
+    if(b.snow[i]>=1&&image.GetPixel(b.x+i*step,b.y-1).A>=100)painted++;
+   }
+  }
+ }
+}

@@ -86,7 +86,7 @@ sealed partial class Snow: Form {
  }
  class Bank{
   public IntPtr id;public int x,y,right;
-  public PointF[] mesh; public float[] snow;public bool[] visible;public bool seen;
+  public PointF[] mesh; public float[] snow,texture;public float settleAfter;public bool[] visible;public bool seen;
  }
  struct Edge{public IntPtr id;public int x,y,right,bottom;}
  readonly List<Edge> edges=new List<Edge>(40);
@@ -99,10 +99,12 @@ sealed partial class Snow: Form {
   return n=="Progman"||n=="WorkerW"||n.StartsWith("Shell_")||n=="Windows.UI.Core.CoreWindow"&&GetWindowTextLength(w)==0;
  }
  bool Inspect(IntPtr w,IntPtr l){
-  if(w==Handle||!IsWindowVisible(w)||IsIconic(w)||(GetWindowLong(w,-20)&0x80000A0)!=0||GetWindowTextLength(w)==0)return true;
+  if(w==Handle||!IsWindowVisible(w)||IsIconic(w)||(GetWindowLong(w,-20)&0x80000A0)!=0)return true;
+  if(GetWindowTextLength(w)==0&&(GetWindowLong(w,-16)&0x00C00000)!=0x00C00000)return true;
   Rectangle r;int hiddenFlag;
   // DWM returns a RECT: Width and Height hold the right and bottom coordinates.
-  if(DwmGetWindowAttribute(w,9,out r,16)!=0||r.Width-r.X<170||r.Height-r.Y<90||r.Width<=0||r.X>=W||r.Height<=0||r.Y>=H)return true;
+  if(DwmGetWindowAttribute(w,9,out r,16)!=0&&!GetWindowRect(w,out r))return true;
+  if(r.Width-r.X<170||r.Height-r.Y<90||r.Width<=0||r.X>=W||r.Height<=0||r.Y>=H)return true;
   if(DwmGetWindowAttribute(w,14,out hiddenFlag,4)!=0||hiddenFlag!=0||Desktop(w))return true;
   edges.Add(new Edge{id=w,x=Math.Max(0,r.X),y=r.Y,right=Math.Min(W,r.Width),bottom=r.Height});
   return edges.Count<40;
@@ -113,7 +115,10 @@ sealed partial class Snow: Form {
    &&r.X==0&&r.Y==0&&r.Width==W&&r.Height==H;
  }
  void Add(Edge edge,int index){
-  if(edge.y<32||edge.y>ground||edge.right-edge.x<20)return;
+  if(edge.y< -16*scale||edge.y>ground||edge.right-edge.x<20)return;
+  // A maximized window has no visible pixels above its frame.
+  // Reserve only a thin rim inside the top edge, clear of title-bar text.
+  if(index>=0)edge.y=Math.Max(edge.y,(int)Math.Ceiling(6*scale));
   Bank b=null;
   foreach(var v in banks)if(v.id==edge.id){b=v;break;}
   if(b==null){b=new Bank{id=edge.id};banks.Add(b);}
@@ -124,12 +129,18 @@ sealed partial class Snow: Form {
     float distance=(float)Math.Sqrt(dx*dx+dy*dy);
     if(distance>0||n<b.snow.Length){
      Shake(b,dx,dy,distance,n);
+     b.settleAfter=now+.2f;
      if(plow==b)plow=null;
     }
    }
    b.x=edge.x;b.y=edge.y;b.right=edge.right;
    if(b.snow==null||n!=b.snow.Length){
-    b.mesh=new PointF[n+3];Array.Resize(ref b.snow,n);Array.Resize(ref b.visible,n);
+    int previous=b.snow==null?0:b.snow.Length;
+    b.mesh=new PointF[n+3];Array.Resize(ref b.snow,n);
+    Array.Resize(ref b.texture,n);
+    for(int k=previous;k<n;k++)
+     b.texture[k]=(float)(1+.19*Math.Sin(.28*k)+.11*Math.Cos(.74*k)+.12*Rand());
+    Array.Resize(ref b.visible,n);
    }
   }
   b.seen=true;
@@ -160,7 +171,7 @@ sealed partial class Snow: Form {
  }
  Point pointer;
  public void ClearSnow(){
-  foreach(var b in banks)Array.Clear(b.snow,0,b.snow.Length);
+  foreach(var b in banks){Array.Clear(b.snow,0,b.snow.Length);b.settleAfter=now+3;}
   count=0;man=plow=null;nextPlow=now+8;
  }
  bool Land(Flake f,float oldY,float r){
@@ -168,13 +179,28 @@ sealed partial class Snow: Form {
    if((f.front&&b.id!=IntPtr.Zero)||f.x<b.x||f.x>=b.right||oldY>b.y||f.y+r<b.y-32*scale)continue;
    int i=(int)(f.x-b.x)/step;
    if(!b.visible[i]||f.y+r<b.y-b.snow[i]||oldY>b.y-b.snow[i]+3)continue;
-   float cap=(b.id==IntPtr.Zero?26:15)*scale;
+   float cap=DepthLimit(b);
    if(b.snow[i]>=cap&&Rand()<.12f)Scatter(b,i,0);
    for(int k=Math.Max(0,i-2);k<=Math.Min(i+2,b.snow.Length-1);k++)
     b.snow[k]=Math.Min(cap,b.snow[k]+r*(3-Math.Abs(k-i))*.22f);
    Hits++;return true;
   }
   return false;
+ }
+ float DepthLimit(Bank b){
+  return b.id==IntPtr.Zero?26*scale:Math.Min(15*scale,b.y-1);
+ }
+ // Fine powder builds between visible impacts, even with small slow flakes.
+ void Settle(Bank b,float dt){
+  if(b.id==IntPtr.Zero||now<b.settleAfter)return;
+  float cap=DepthLimit(b);
+  float level=(2.7f+.55f*opt.snow)*scale;
+  float rate=dt*scale*(2.1f+.45f*opt.snow);
+  for(int i=0;i<b.visible.Length;i++){
+   if(!b.visible[i])continue;
+   float target=Math.Min(cap,level*b.texture[i]);
+   if(b.snow[i]<target)b.snow[i]=Math.Min(target,b.snow[i]+rate*b.texture[i]);
+  }
  }
  int plowIndex;
  void DrawBank(Bank b){
@@ -203,13 +229,14 @@ sealed partial class Snow: Form {
  void Banks(float dt){
   Point p=opt.brush?Cursor.Position:pointer;
   foreach(var b in banks){
+   Settle(b,dt);
    if(p!=pointer&&Math.Abs(p.Y-b.y)<30*scale&&p.X>=b.x&&p.X<b.right){
     int j=(p.X-b.x)/step;
     for(int k=Math.Max(0,j-5);k<=Math.Min(j+5,b.snow.Length-1);k++)
      if(b.visible[k]&&p.Y>b.y-b.snow[k]-12*scale&&p.Y<b.y+10*scale)Scatter(b,k,Math.Sign(p.X-pointer.X)*100);
    }
    DrawBank(b);
-   if(opt.plow&&plow==null&&now>=nextPlow&&b.right-b.x>240)
+   if(b.y>25*scale&&opt.plow&&plow==null&&now>=nextPlow&&b.right-b.x>240)
     for(int i=0;i<b.snow.Length;i++)if(b.visible[i]&&b.snow[i]>2){
      plow=b;truck=b.x;plowIndex=0;Passes++;break;
     }

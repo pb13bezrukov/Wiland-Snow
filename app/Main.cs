@@ -9,7 +9,7 @@ using Microsoft.Win32;
 using System.Reflection;
 [assembly:AssemblyTitle("Wiland Snow")]
 [assembly:AssemblyProduct("Wiland Snow")]
-[assembly:AssemblyVersion("6.2.1.0")]
+[assembly:AssemblyVersion("6.2.2.0")]
 class Options {
  public bool enabled=true,onWindows=true,bottomSnow=false,plow=true,figure=true,brush=true,eco=false,fullscreen=false;
  public int snow=2;
@@ -152,7 +152,8 @@ class Client:ApplicationContext {
  [STAThread]static int Main(string[] args){
   SetProcessDPIAware();Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
   bool bench=Array.IndexOf(args,"--bench")>=0;
-  bool test=bench||Array.IndexOf(args,"--test")>=0;
+  bool windows=Array.IndexOf(args,"--windows-test")>=0;
+  bool test=windows||bench||Array.IndexOf(args,"--test")>=0;
   bool exit=Array.IndexOf(args,"--exit")>=0;
   string dir=DataDirectory(Application.StartupPath,test);
   string key=@"Local\WilandSnow6"+(test?"Test":"");
@@ -165,7 +166,7 @@ class Client:ApplicationContext {
    Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
    using(var c=new Client(dir,open,close,test)){
     try{
-     if(bench)Tests.Bench(c,dir);else if(test)Tests.Run(c,dir);
+     if(windows)Tests.Windows(c,dir);else if(bench)Tests.Bench(c,dir);else if(test)Tests.Run(c,dir);
      if(Array.IndexOf(args,"--settings")>=0)c.Open();
      Application.Run(c);
      if(test&&Tests.Failed)return 1;

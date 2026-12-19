@@ -83,7 +83,7 @@ sealed partial class Snow {
     spray[i]=spray[--count];
     if(target==null)continue;
     Settled++;
-    float cap=(target.id==IntPtr.Zero?26:15)*scale;
+    float cap=DepthLimit(target);
     int width=Math.Min(6,1+(int)(p.r/step));
     for(int j=Math.Max(0,at-width);j<=Math.Min(target.snow.Length-1,at+width);j++){
      float gain=p.r*p.r*2.6f/step*(width+1-Math.Abs(j-at))/((width+1)*(width+1));
