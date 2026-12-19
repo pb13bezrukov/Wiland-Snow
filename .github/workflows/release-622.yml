@@ -1,0 +1,33 @@
+name: Publish Wiland Snow 6.2.2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-622.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: github.repository == 'pb13bezrukov/Wiland-Snow'
+    timeout-minutes: 4
+    steps:
+      - name: Fetch and verify the tested file
+        run: |
+          curl -fsSL -H 'Accept: application/vnd.github.raw+json' 'https://api.github.com/repos/pb13bezrukov/Wiland-Snow/git/blobs/1338f4670f1d4b24430e2302087731aba6d1b2fa' -o Wiland.exe
+          echo '784e34ea512a99ad45615974fc5ff5250a53b08b4db25f45cad511f54f206b5c  Wiland.exe' > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > notes.md <<'END'
+          Исправлено накопление снега на развёрнутых окнах, у верхнего края экрана и на окнах со стандартной рамкой без заголовка. При лёгком медленном снегопаде тонкий слой теперь виден уже в первые секунды.
+          
+          Перед обновлением закройте старую версию через меню снежинки → «Выйти из Wiland». Сохраните новый Wiland.exe в той же папке для сохранения настроек.
+          
+          Проверены семь состояний окна, пауза, осыпание снега, восстановление настроек и снегоуборщик. При проверке EXE Microsoft Defender угроз не обнаружил. Цифровой подписи нет.
+          
+          SHA-256 · `784e34ea512a99ad45615974fc5ff5250a53b08b4db25f45cad511f54f206b5c`
+          END
+          gh release create v6.2.2 Wiland.exe SHA256SUMS.txt --target a006f92abb3b7b6b420f47009efaaa0b5f2a9866 --title 'Wiland Snow 6.2.2 · Снег на окнах' --notes-file notes.md --latest
