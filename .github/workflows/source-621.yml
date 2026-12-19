@@ -1,0 +1,19 @@
+name: Publish Wiland Snow source release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/source-621.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'pb13bezrukov/Wiland-Snow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Publish reviewed source snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create v6.2.1-source --target bea44bbe1aa76ab1b08acaad1daedda7d164bc67 --title 'Wiland Snow 6.2.1 · Исходный код' --notes 'Выпуск исходников для проверки. Готовая сборка Windows отозвана после обнаружения Trojan:Script/Ulthar.A!ml в ZIP. Не запускайте ранее скачанную сборку и не восстанавливайте её из карантина. [Изменения и контрольная сумма исходников](https://github.com/pb13bezrukov/Wiland-Snow/blob/bea44bbe1aa76ab1b08acaad1daedda7d164bc67/CHANGELOG.md).'
